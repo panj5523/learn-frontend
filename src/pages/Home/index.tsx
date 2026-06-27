@@ -93,7 +93,7 @@ export function HomePage() {
       <section className="dashboard-hero">
         <div>
           <p className="dashboard-eyebrow">实时概览</p>
-          <h2>业务运营工作台</h2>
+          <h2>运营工作台</h2>
           <p>集中查看核心指标、待办任务、用户状态和近期交易表现。</p>
         </div>
         <div className="dashboard-hero__actions">
