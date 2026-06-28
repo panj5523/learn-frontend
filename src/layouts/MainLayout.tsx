@@ -3,18 +3,23 @@ import type { PropsWithChildren } from 'react'
 import './MainLayout.css'
 
 const menuItems = [
-  { label: '工作台', href: '#dashboard', active: true },
-  { label: '用户管理', href: '#users' },
-  { label: '订单中心', href: '#orders' },
-  { label: '数据报表', href: '#reports' },
-  { label: '系统设置', href: '#settings' },
+  { label: '工作台', href: '#/' },
+  { label: '用户管理', href: '#/users' },
+  { label: '订单中心', href: '#/orders' },
+  { label: '数据报表', href: '#/reports' },
+  { label: '系统设置', href: '#/settings' },
 ]
 
-export function MainLayout({ children }: PropsWithChildren) {
+type MainLayoutProps = PropsWithChildren<{
+  currentPath: string
+  title: string
+}>
+
+export function MainLayout({ children, currentPath, title }: MainLayoutProps) {
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
-        <a className="app-brand" href="/">
+        <a className="app-brand" href="#/">
           <span className="app-brand__mark">D</span>
           <span>
             <strong>Deomo Admin</strong>
@@ -25,7 +30,9 @@ export function MainLayout({ children }: PropsWithChildren) {
         <nav className="app-menu" aria-label="主导航">
           {menuItems.map((item) => (
             <a
-              className={item.active ? 'app-menu__item is-active' : 'app-menu__item'}
+              className={
+                item.href === `#${currentPath}` ? 'app-menu__item is-active' : 'app-menu__item'
+              }
               href={item.href}
               key={item.label}
             >
@@ -39,7 +46,7 @@ export function MainLayout({ children }: PropsWithChildren) {
         <header className="app-header">
           <div>
             <p className="app-header__eyebrow">企业运营中心</p>
-            <h1>后台管理系统</h1>
+            <h1>{title}</h1>
           </div>
           <div className="app-header__actions">
             <label className="app-search">
